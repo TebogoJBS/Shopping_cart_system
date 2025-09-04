@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Shopping Cart (South Africa)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .products, .cart {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .product, .cart-item {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin: 10px;
+      padding: 15px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .product button, .cart-item button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4a90e2;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .product button:hover, .cart-item button:hover {
+      background: #357ab7;
+    }
+
+    .total {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Mini Shopping Cart</h1>
+
+  <!-- Product Picker -->
+  <div class="product">
+    <h3>Select a Product</h3>
+    <select id="productSelect">
+      <option value="Banana-5">Banana - R30</option>
+      <option value="Apple-7">Apple - R26</option>
+      <option value="Tomato-4">Tomato - R20</option>
+    </select>
+    <button onclick="addSelectedProduct()">Add to Cart</button>
+  </div>
+
+  <!-- Cart Section -->
+  <h2 style="text-align:center;">Your Cart</h2>
+  <div class="cart" id="cart"></div>
+  <div class="total" id="total">Total: R0</div>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addSelectedProduct() {
+      const select = document.getElementById("productSelect");
+      const [name, price] = select.value.split("-");
+      addToCart(name, parseInt(price));
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      total -= cart[index].price;
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById("cart");
+      cartDiv.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <h4>${item.name}</h4>
+          <p>Price: R${item.price}</p>
+          <button onclick="removeFromCart(${index})">Remove</button>
+        `;
+        cartDiv.appendChild(div);
+      });
+
+      document.getElementById("total").textContent = `Total: R${total}`;
+    }
+  </script>
+</body>
+</html>
